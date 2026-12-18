@@ -183,7 +183,7 @@ function setupForm(){
  form.querySelectorAll('.dateIn').forEach(d=>{d.min=dayInJapan(1);d.max=dayInJapan(90)});
  by('formPoints').innerHTML=interests.map(n=>'<label><input type="checkbox" value="'+n+'"><span>'+n+'</span></label>').join('');
  form.addEventListener('input',e=>{e.target.closest('.field,.agree')?.classList.remove('bad');if(form.dataset.tried)validate(false)});
- form.addEventListener('submit',e=>{form.dataset.tried=1;if(!validate(true))e.preventDefault()});
+ form.addEventListener('submit',e=>{form.dataset.tried=1;if(!validate(true)){e.preventDefault();return}if(/github\.io$/.test(location.hostname)){e.preventDefault();toast('試作版のため、送信はまだ受け付けていません')}});
 }
 function validate(focus){
  const f=form.elements,errs=[];const bad=el=>{el.closest('.field,.agree').classList.add('bad');errs.push(el)};
