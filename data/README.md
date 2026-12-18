@@ -25,6 +25,27 @@
 | alt | 写真の説明（読み上げ用） | |
 | text | 詳細画面の説明文 | |
 | focus | 内覧で確かめてほしい点 | |
+| cityEn | （任意）トップのスライド切替に出す英字の地名 | `"KOGA"` |
+| imageCaption | （任意）メイン写真の短い名前。ギャラリーの切替ボタンに出る（省略時「外観」） | `"外観"` |
+| photos | （任意）追加の写真。詳細画面のギャラリーに並ぶ（何枚でも可） | 下の例 |
+| tags | （任意）住まい診断用のキーワード。`garden`＝庭の灯り／`engawa`＝縁側・四季／`light`＝朝日・明るい部屋／`fukinuke`＝吹き抜け | `["garden"]` |
+| reason | （任意）診断結果で「おすすめの理由」として出す一文 | |
+| renovation | （任意）リノベーション（改修前後の比較）に使う。**最初に書かれた1件だけ**トップに表示。1件も無ければ欄ごと非表示 | 下の例 |
+
+### photos / renovation の書き方
+```json
+"photos": [
+  { "image": "media/koga01-living.webp", "thumb": "media/thumb/koga01-living.webp", "alt": "南向きのリビング", "caption": "リビング" }
+],
+"renovation": {
+  "title": "見出し", "lead": "説明文",
+  "before": "media/koga01-before.webp", "beforeAlt": "改修前の説明", "afterAlt": "改修後の説明",
+  "note": "改修前後の写真について一言"
+}
+```
+- renovation の改修後の写真は、`after` を書かなければ物件のメイン写真（image）を使う。改修前と同じ構図の写真にすること。
+- 住まい診断の「個室が4つほしい」は layout の数字（4LDK→4）、「平屋」は levels に「平屋」があるかで自動判定。予算は cost で判定。
+- 共有リンクは `…/#home-物件id` の形になる（id を変えると古いリンクが開かなくなる）。
 
 ## 注意
 - 数字項目に「万円」「㎡」などの単位を書かない。

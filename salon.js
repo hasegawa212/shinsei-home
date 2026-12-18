@@ -46,8 +46,7 @@ function buildHero(){
  slides=(homes.filter(h=>h.featured).length?homes.filter(h=>h.featured):homes).slice(0,MAX_SLIDES);
  const frames=by('frames'),first=frames.querySelector('img');
  frames.innerHTML=slides.map((h,i)=>'<img data-i="'+i+'" '+(i===0&&first&&first.getAttribute('src')===h.image?'src':'data-src')+'="'+pic(h)+'" alt="" width="1774" height="887" decoding="async"'+(i?' fetchpriority="low"':'')+'>').join('');
- const pager=by('pager');
- pager.innerHTML='<span id="current">01</span>'+slides.map((h,i)=>'<button data-go="slide" data-i="'+i+'" aria-label="'+esc(h.city)+'の物件" aria-pressed="false"></button>').join('')+'<span id="total">'+pad(slides.length)+'</span>';
+ by('pager').innerHTML=slides.map((h,i)=>'<button data-go="slide" data-i="'+i+'" aria-label="'+esc(h.city)+'の物件" aria-pressed="false"><img src="'+thumb(h)+'" alt="" loading="lazy" decoding="async"><span>'+esc(h.city)+(h.cityEn?'<small>'+esc(h.cityEn)+'</small>':'')+'</span></button>').join('');
  by('frames').closest('.hero').classList.toggle('single',slides.length<2);
  ['featured','featureFav'].forEach(n=>by(n).disabled=!slides.length);
  const loadRest=()=>frames.querySelectorAll('img[data-src]').forEach(img=>{img.src=img.dataset.src;img.removeAttribute('data-src')});
@@ -59,7 +58,7 @@ function slide(i){
  active=(i+slides.length)%slides.length;const h=slides[active];
  by('frames').querySelectorAll('img').forEach(img=>{const on=+img.dataset.i===active;if(on&&img.dataset.src){img.src=img.dataset.src;img.removeAttribute('data-src')}img.classList.toggle('show',on)});
  document.querySelectorAll('[data-go="slide"]').forEach(b=>b.setAttribute('aria-pressed',active===+b.dataset.i));
- by('current').textContent=pad(active+1);by('caption').innerHTML=icon('pin')+'<b><em>'+esc(h.pref)+'</em>'+esc(h.city)+'</b><span>'+esc(h.name)+'</span>';
+ by('caption').textContent=h.name;
  ['caption','featureFav','featured','full'].forEach(name=>by(name).dataset.id=h.id);refresh();
 }
 function autoplay(){
@@ -103,19 +102,16 @@ function show(title,content,mode,wide=false){
 }
 ui.addEventListener('close',()=>{if(ui.contains(by('noticeToast')))detachToast()});
 [ui,viewer].forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(d===viewer||e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
-function zoom(h){
- viewer.innerHTML=closer+'<img src="'+pic(h)+'" alt="'+esc(h.alt)+'"><p>'+esc(h.city)+'　'+esc(h.name)+'（イメージ）</p>';viewer.showModal()
-}
 function facts(h){return {'間取り':h.layout,'建物面積':h.size+'㎡','土地面積':h.land+'㎡','階数':h.levels,'建築年':h.built+'年','駐車場':h.parking+'台'}}
 function detail(h){
  if(!h)return;
- const previous=({favs:'お気に入り',compare:'比較表'})[ui.dataset.mode];
+ const previous=({favs:'お気に入り',compare:'比較表',result:'診断結果'})[ui.dataset.mode];
  const back=ui.open&&previous?'<button class="simple" data-go="'+ui.dataset.mode+'">'+previous+'に戻る</button>':'';
- show(esc(h.name),`<button class="heroPhoto" data-go="zoom" data-id="${esc(h.id)}" aria-label="写真を拡大"><img src="${pic(h)}" alt="${esc(h.alt)}" width="1774" height="887"><span class="circle">${icon('view')}</span>${badge(h)}</button>
+ show(esc(h.name),`${photoGallery(h,false)}
  <div class="inside details"><div class="between">${place(h)}${cost(h)}</div>
  <p class="desc">${esc(h.text)}</p>
  <dl class="specs">${Object.entries(facts(h)).map(([t,v])=>'<div><dt>'+t+'</dt><dd>'+esc(v)+'</dd></div>').join('')}</dl>
- <p class="fine">${h.sample?'掲載例としてのサンプル物件です（実在しません）。':''}写真はイメージです。</p>
+ <div class="extraLine"><p class="fine">${h.sample?'掲載例としてのサンプル物件です（実在しません）。':''}写真はイメージです。</p><button data-go="share" class="simple" data-id="${esc(h.id)}">${icon('link')}リンクをコピー</button></div><div id="linkFallback"></div>
  <button class="simple" data-go="ask" data-id="${esc(h.id)}">${icon('mail')}この物件について問い合わせる</button>
  <div class="dialogFoot">${favBtn(h.id,true)}<button class="primary" data-go="edit" data-id="${esc(h.id)}">${icon('calendar')}内覧日を選ぶ</button></div>${back}</div>`,'detail')
 }
@@ -136,7 +132,7 @@ function favs(){
  show('お気に入り',`<div class="inside">${items.length?list+'<div class="dialogFoot"><button class="outline" data-go="list">物件一覧へ</button>'+cmp+'</div>':'<div class="empty">'+icon('heart')+'物件のハートを押すと、<br>気になる住まいをここに残せます。<br><button class="primary" data-go="list">物件一覧を見る</button></div>'}</div>`,'favs')
 }
 function menu(){
- show('メニュー','<div class="inside menuList"><button data-go="list">物件一覧</button><button data-go="compare">物件を比較</button><button data-go="favs">お気に入り（'+favorites.size+'件）</button><button data-go="plan">内覧プラン</button><button data-go="goto" data-target="contact">内覧予約・お問い合わせ</button><button data-go="goto" data-target="company">会社情報</button></div>','menu')
+ show('メニュー','<div class="inside menuList"><button data-go="quiz">3問で探す</button><button data-go="list">物件一覧</button>'+(renewHome?'<button data-go="renovate">リノベーション</button>':'')+'<button data-go="compare">物件を比較</button><button data-go="favs">お気に入り（'+favorites.size+'件）</button><button data-go="plan">内覧プラン</button><button data-go="goto" data-target="contact">内覧予約・お問い合わせ</button><button data-go="goto" data-target="company">会社情報</button></div>','menu')
 }
 function dayInJapan(offset=0){return new Date(Date.now()+(9+offset*24)*36e5).toISOString().slice(0,10)}
 function formatted(day){return new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short',timeZone:'Asia/Tokyo'}).format(new Date(day+'T00:00:00+09:00'))}
@@ -170,6 +166,7 @@ function summary(fresh=false){
  <p class="desc">${esc(h.focus)}</p>
  <button data-go="apply" class="primary wideAction">${icon('mail')}この内容で申し込む</button>
  <div class="dialogFoot"><button data-go="edit" data-id="${esc(h.id)}" class="outline">内容を変更</button><button data-go="copy" class="outline">${icon('copy')}希望をコピー</button></div>
+ <button class="outline printPlan" data-go="print">内覧チェックシートを印刷・PDF保存</button>
  <button class="simple removal" data-go="remove">プランを削除</button></div>`,'summary')
 }
 
@@ -217,7 +214,7 @@ document.addEventListener('click',async e=>{
  switch(b.dataset.go){
   case 'slide':slide(+b.dataset.i);autoplay();break;
   case 'detail':detail(h);break;
-  case 'zoom':if(h)zoom(h);break;
+  case 'zoom':if(h)zoom(h,Number(b.dataset.photo||0));break;
   case 'close':b.closest('dialog').close();break;
   case 'list':ui.close();by('homes').scrollIntoView();break;
   case 'goto':ui.close();by(b.dataset.target).scrollIntoView();break;
@@ -267,5 +264,6 @@ async function boot(){
   by('notice').textContent='全'+homes.length+'件'+(samples?'　※「サンプル」表示の物件は掲載例です。写真・物件情報・価格は架空です。':'　※写真はイメージを含みます。');
  }
  buildHero();renderCards();setupForm();refresh();
+ window.homesReady=true;document.dispatchEvent(new Event('homesready'));
 }
 boot();

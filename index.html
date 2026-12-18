@@ -7,17 +7,19 @@
 <!-- 公開許可が出るまで noindex を外さないこと -->
 <meta name="robots" content="noindex,nofollow">
 <title>新生ホーム｜住まいを探す</title>
-<meta name="description" content="新生ホームの物件一覧。茨城・栃木の住まいを写真と条件で比べ、内覧のご予約・お問い合わせができます。">
+<meta name="description" content="新生ホームの物件一覧。茨城・栃木の住まいを写真と条件で比べ、3問の住まい診断やリノベーションの事例も。内覧のご予約・お問い合わせができます。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="新生ホーム">
 <meta property="og:title" content="新生ホーム｜住まいを探す">
-<meta property="og:description" content="住まいが生まれ変わる。人生が動き出す。茨城・栃木の住まいを写真と条件で比べ、内覧を予約できます。">
-<!-- 公開時に og:image / og:url を本番URLの絶対パスに置き換える（例 https://example.com/media/ogp.jpg） -->
-<meta property="og:image" content="media/ogp.jpg">
+<meta property="og:description" content="住まいが生まれ変わる。人生が動き出す。茨城・栃木の住まいを写真で比べ、3問の診断で探せます。">
+<!-- 独自ドメインへ移すときは og:url / og:image をそのURLに置き換える -->
+<meta property="og:url" content="https://hasegawa212.github.io/shinsei-home/">
+<meta property="og:image" content="https://hasegawa212.github.io/shinsei-home/media/ogp.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="media/mark.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
@@ -25,7 +27,9 @@
 <link rel="preload" as="font" href="media/mincho.woff" type="font/woff" crossorigin>
 <link rel="preload" as="fetch" href="data/homes.json" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="collection.css">
 <script src="salon.js" defer></script>
+<script src="collection.js" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -38,12 +42,15 @@
  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="1.5"/><path d="M16 8V3H3v13h5"/></symbol>
+ <symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+ <symbol id="link" viewBox="0 0 24 24"><path d="M13.5 6.5l2-2a4.24 4.24 0 0 1 6 6l-4.5 4.5a4 4 0 0 1-6 0M10.5 17.5l-2 2a4.24 4.24 0 1 1-6-6L7 9a4 4 0 0 1 6 0M8 16l8-8"/></symbol>
  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="m3 6 9 7 9-7"/></symbol>
 </svg>
 <header id="mast">
  <a class="brand" href="#top" aria-label="新生ホーム トップへ"><img src="media/mark.svg" alt="" width="47" height="44"><span>新生ホーム<small>SHINSEI HOME</small></span></a>
  <nav aria-label="メインメニュー">
   <a class="wide" href="#homes">物件一覧</a>
+  <a class="wide renewLink" href="#renew" hidden>リノベーション</a>
   <button class="wide" data-go="compare">物件を比較</button>
   <a class="wide" href="#contact">お問い合わせ</a>
   <button class="navFav" data-go="favs" aria-label="お気に入り"><svg class="icon"><use href="#heart"/></svg><span class="wide">お気に入り</span><i id="favCount"></i></button>
@@ -61,11 +68,12 @@
     <h1>住まいが生まれ変わる。<br>人生が動き出す。</h1>
     <div class="actions">
      <button class="primary" id="featured" data-go="detail" disabled>この物件を見る</button>
+     <button class="outline discover" data-go="quiz"><svg class="icon"><use href="#tune"/></svg>3問で探す</button>
      <button class="circle favBtn" data-go="fav" id="featureFav" aria-label="お気に入りに追加" aria-pressed="false" disabled><svg class="icon"><use href="#heart"/></svg></button>
     </div>
   </div>
   <div class="heroBar">
-   <div class="pager" id="pager" aria-label="表示物件の切り替え"><span id="current">01</span><span id="total"></span></div>
+   <div class="scenes" id="pager" aria-label="表示物件の切り替え"></div>
    <div class="imageCaption">
     <button data-go="detail" id="caption" aria-live="polite"></button>
     <button data-go="zoom" id="full" class="circle" aria-label="写真を拡大"><svg class="icon"><use href="#view"/></svg></button>
@@ -85,12 +93,34 @@
   <p class="fine empty" id="noHomes" hidden>条件に合う物件がありません。エリアを「全エリア」に戻してください。</p>
   <button data-go="compare" class="outline collectionCompare" id="compareCta"><svg class="icon"><use href="#compare"/></svg><span id="compareLabel">物件を比較する</span></button>
  </section>
+ <section class="renew" id="renew" aria-labelledby="renewTitle" hidden>
+  <div class="renewTop">
+   <div><p class="kicker">RENOVATION</p><h2 id="renewTitle">リノベーション</h2></div>
+   <div class="renewLead" id="renewLead"></div>
+  </div>
+  <div class="reveal" id="room">
+   <img class="after" alt="" loading="lazy" decoding="async" width="1774" height="887">
+   <img class="before" alt="" loading="lazy" decoding="async" width="1774" height="887">
+   <span class="beforeTag">改修前</span><span class="afterTag">改修後</span>
+   <div class="grip" aria-hidden="true"><span></span></div>
+   <input type="range" id="revealRange" min="0" max="100" value="46" aria-label="改修前の画像を表示する割合" aria-valuetext="改修前 46%、改修後 54%">
+  </div>
+  <div class="renewBottom">
+   <div class="viewModes" role="group" aria-label="写真の表示">
+    <button data-go="split" data-v="100">改修前</button>
+    <button data-go="split" data-v="50" aria-pressed="true">比較</button>
+    <button data-go="split" data-v="0">改修後</button>
+   </div>
+   <p id="renewNote"></p>
+   <button class="simple" data-go="detail" id="renewGo">物件を見る</button>
+  </div>
+ </section>
  <section class="visit">
    <img src="media/lounge.webp" alt="新生ホームの受付イメージ" loading="lazy" decoding="async" width="1536" height="1024">
    <div>
     <p class="kicker">PRIVATE VIEWING</p>
     <h2>内覧プラン</h2>
-    <p>見たい物件やご希望の日時、現地で確かめたいことをまとめておけます。決まったら、そのまま内覧のお申し込みに進めます。</p>
+    <p>見たい物件やご希望の日時、現地で確かめたいことをまとめておけます。内覧チェックシートの印刷・PDF保存もでき、決まったらそのままお申し込みに進めます。</p>
     <button data-go="plan" class="outline"><svg class="icon"><use href="#calendar"/></svg><span id="planLabel">内覧プランを作る</span></button>
    </div>
  </section>
@@ -146,7 +176,7 @@
 <footer>
  <a href="#top" class="brand"><img src="media/mark.svg" alt="" width="47" height="44"><span>新生ホーム<small>SHINSEI HOME</small></span></a>
  <div class="footInfo">
-  <p class="footLinks"><a href="#homes">物件一覧</a><a href="#contact">お問い合わせ</a><a href="#company">会社情報</a><a href="privacy.html">個人情報の取扱い</a></p>
+  <p class="footLinks"><a href="#homes">物件一覧</a><a href="#renew" class="renewLink" hidden>リノベーション</a><a href="#contact">お問い合わせ</a><a href="#company">会社情報</a><a href="privacy.html">個人情報の取扱い</a></p>
   <p id="footNote">掲載の物件写真はイメージです。お気に入り・内覧プランはこのブラウザ内にのみ保存されます。</p>
   <p class="copy">© 新生ホーム</p>
  </div>

@@ -5,6 +5,7 @@
     "featured": true,
     "pref": "茨城県",
     "city": "つくば市",
+    "cityEn": "TSUKUBA",
     "name": "木立に包まれる家",
     "cost": 5480,
     "layout": "4LDK",
@@ -16,9 +17,22 @@
     "feature": "石張りの玄関と庭",
     "image": "media/home0.webp",
     "thumb": "media/thumb/home0.webp",
+    "imageCaption": "庭と玄関",
     "alt": "夕暮れの木立の奥で、庭と玄関に灯りがともる二階建ての住まい",
     "text": "車を降りると、石畳の先に温かな玄関の灯りが見えます。庭に面して大きな窓を設け、家族が集まるリビングからも木々の色づきを楽しめるようにしました。",
-    "focus": "道路からリビングへの視線を、窓辺に立って確かめてみてください。"
+    "focus": "道路からリビングへの視線を、窓辺に立って確かめてみてください。",
+    "photos": [
+      {
+        "image": "media/inside0.webp",
+        "thumb": "media/thumb/inside0.webp",
+        "alt": "大きな窓からライトアップされた木々を望むリビング",
+        "caption": "夜のリビング"
+      }
+    ],
+    "tags": [
+      "garden"
+    ],
+    "reason": "大きな窓から木立を眺められ、夜も庭の灯りを楽しめます。"
   },
   {
     "id": "mito-engawa",
@@ -26,6 +40,7 @@
     "featured": true,
     "pref": "茨城県",
     "city": "水戸市",
+    "cityEn": "MITO",
     "name": "中庭と縁側の平屋",
     "cost": 3980,
     "layout": "3LDK",
@@ -37,9 +52,22 @@
     "feature": "中庭に続く縁側",
     "image": "media/home1.webp",
     "thumb": "media/thumb/home1.webp",
+    "imageCaption": "中庭と縁側",
     "alt": "紅葉した中庭に沿って縁側が続く、木の格子のある平屋",
     "text": "居間の戸を開けると、深い軒の下に縁側が続きます。中庭を囲むように部屋を配置し、寝室からも食卓からも季節の移ろいが見える平屋です。",
-    "focus": "縁側に腰掛けて、居間と庭の距離や軒がつくる日陰の広さを感じてみてください。"
+    "focus": "縁側に腰掛けて、居間と庭の距離や軒がつくる日陰の広さを感じてみてください。",
+    "photos": [
+      {
+        "image": "media/inside1.webp",
+        "thumb": "media/thumb/inside1.webp",
+        "alt": "畳の和室に座って見渡す紅葉の中庭",
+        "caption": "和室からの眺め"
+      }
+    ],
+    "tags": [
+      "engawa"
+    ],
+    "reason": "縁側に腰を下ろすと、和室から中庭までがひと続きに見えます。"
   },
   {
     "id": "utsunomiya-oya",
@@ -47,6 +75,7 @@
     "featured": true,
     "pref": "栃木県",
     "city": "宇都宮市",
+    "cityEn": "UTSUNOMIYA",
     "name": "大谷石と光の家",
     "cost": 4680,
     "layout": "3LDK",
@@ -58,8 +87,30 @@
     "feature": "吹き抜けと大谷石",
     "image": "media/home2.webp",
     "thumb": "media/thumb/home2.webp",
+    "imageCaption": "改修後",
     "alt": "大谷石の壁と木の階段、高窓からの光が印象的な吹き抜けのリビング",
     "text": "高窓から届く朝の光が、大谷石の細かな陰影を浮かび上がらせます。吹き抜けを挟んで、リビングと2階の読書スペースがゆるやかにつながる住まいです。",
-    "focus": "1階と2階で声がどのくらい届くか、階段を上って確かめてみてください。"
+    "focus": "1階と2階で声がどのくらい届くか、階段を上って確かめてみてください。",
+    "photos": [
+      {
+        "image": "media/before.webp",
+        "thumb": "media/thumb/before.webp",
+        "alt": "壁紙と茶色の床が残る改修前のリビングのイメージ",
+        "caption": "改修前"
+      }
+    ],
+    "tags": [
+      "light",
+      "fukinuke"
+    ],
+    "reason": "大谷石の壁と吹き抜けが、高窓から差し込む光を引き立てます。",
+    "renovation": {
+      "title": "光が描く、大谷石の表情。",
+      "lead": "宇都宮の家のリビングをリノベーション。中央のつまみを左右に動かして、壁や床の違いをご覧ください。",
+      "before": "media/before.webp",
+      "beforeAlt": "改修前のイメージ。壁紙と濃い色のフローリング",
+      "afterAlt": "改修後のイメージ。大谷石の壁と明るいオークの床",
+      "note": "改修前後は架空のイメージです。"
+    }
   }
 ]
