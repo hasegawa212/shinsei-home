@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071524">
+<!-- 公開許可が出るまで noindex を外さないこと -->
+<meta name="robots" content="noindex,nofollow">
+<title>新生ホーム｜住まいを探す</title>
+<meta name="description" content="新生ホームの物件一覧。茨城・栃木の住まいを写真と条件で比べ、内覧のご予約・お問い合わせができます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="新生ホーム">
+<meta property="og:title" content="新生ホーム｜住まいを探す">
+<meta property="og:description" content="住まいが生まれ変わる。人生が動き出す。茨城・栃木の住まいを写真と条件で比べ、内覧を予約できます。">
+<!-- 公開時に og:image / og:url を本番URLの絶対パスに置き換える（例 https://example.com/media/ogp.jpg） -->
+<meta property="og:image" content="media/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/mark.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="preload" as="image" href="media/home0.webp" fetchpriority="high">
+<link rel="preload" as="font" href="media/mincho.woff" type="font/woff" crossorigin>
+<link rel="preload" as="fetch" href="data/homes.json" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="salon.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.3 12.2C-2.8 5 6.7-.6 12 5.9 17.3-.6 26.8 5 20.7 12.2Z"/></symbol>
+ <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7.5 2v6m9-6v6M7 14h2m2 0h2m2 0h2M7 17.5h2m2 0h2"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M1 6h22M1 12h22M7 18h16"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s7.5-8.45 7.5-13a7.5 7.5 0 0 0-15 0c0 4.55 7.5 13 7.5 13Z"/><circle cx="12" cy="9" r="2.75"/></symbol>
+ <symbol id="view" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></symbol>
+ <symbol id="compare" viewBox="0 0 24 24"><rect x="2" y="4" width="8" height="16" rx="1"/><rect x="14" y="4" width="8" height="16" rx="1"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="1.5"/><path d="M16 8V3H3v13h5"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="m3 6 9 7 9-7"/></symbol>
+</svg>
+<header id="mast">
+ <a class="brand" href="#top" aria-label="新生ホーム トップへ"><img src="media/mark.svg" alt="" width="47" height="44"><span>新生ホーム<small>SHINSEI HOME</small></span></a>
+ <nav aria-label="メインメニュー">
+  <a class="wide" href="#homes">物件一覧</a>
+  <button class="wide" data-go="compare">物件を比較</button>
+  <a class="wide" href="#contact">お問い合わせ</a>
+  <button class="navFav" data-go="favs" aria-label="お気に入り"><svg class="icon"><use href="#heart"/></svg><span class="wide">お気に入り</span><i id="favCount"></i></button>
+  <button data-go="plan" class="navPlan" aria-label="内覧プラン"><svg class="icon"><use href="#calendar"/></svg><span class="wide">内覧プラン</span></button>
+  <button class="burger" data-go="menu" aria-label="メニュー"><svg class="icon"><use href="#menu"/></svg></button>
+ </nav>
+</header>
+<main>
+ <section class="hero" aria-label="特集物件" aria-roledescription="カルーセル" tabindex="-1">
+  <div class="frames" id="frames" aria-hidden="true">
+   <img class="show" src="media/home0.webp" alt="" fetchpriority="high" width="1774" height="887">
+  </div>
+  <div class="lead">
+    <p class="kicker">PRIVATE RESIDENCES</p>
+    <h1>住まいが生まれ変わる。<br>人生が動き出す。</h1>
+    <div class="actions">
+     <button class="primary" id="featured" data-go="detail" disabled>この物件を見る</button>
+     <button class="circle favBtn" data-go="fav" id="featureFav" aria-label="お気に入りに追加" aria-pressed="false" disabled><svg class="icon"><use href="#heart"/></svg></button>
+    </div>
+  </div>
+  <div class="heroBar">
+   <div class="pager" id="pager" aria-label="表示物件の切り替え"><span id="current">01</span><span id="total"></span></div>
+   <div class="imageCaption">
+    <button data-go="detail" id="caption" aria-live="polite"></button>
+    <button data-go="zoom" id="full" class="circle" aria-label="写真を拡大"><svg class="icon"><use href="#view"/></svg></button>
+   </div>
+  </div>
+ </section>
+ <section class="section" id="homes">
+  <div class="sectionHeading">
+   <div><p class="kicker">COLLECTION</p><h2>物件一覧</h2></div>
+   <div class="filters">
+     <label class="sort"><select aria-label="地域で絞り込む" id="area"><option value="all">全エリア</option></select></label>
+     <label class="sort"><select aria-label="物件の並び順" id="order"><option value="default">おすすめ順</option><option value="low">価格が安い順</option><option value="high">価格が高い順</option><option value="big">建物が広い順</option><option value="new">築年が新しい順</option></select></label>
+   </div>
+  </div>
+  <p class="fine" id="notice">物件情報を読み込んでいます…</p>
+  <div class="grid" id="cards"></div>
+  <p class="fine empty" id="noHomes" hidden>条件に合う物件がありません。エリアを「全エリア」に戻してください。</p>
+  <button data-go="compare" class="outline collectionCompare" id="compareCta"><svg class="icon"><use href="#compare"/></svg><span id="compareLabel">物件を比較する</span></button>
+ </section>
+ <section class="visit">
+   <img src="media/lounge.webp" alt="新生ホームの受付イメージ" loading="lazy" decoding="async" width="1536" height="1024">
+   <div>
+    <p class="kicker">PRIVATE VIEWING</p>
+    <h2>内覧プラン</h2>
+    <p>見たい物件やご希望の日時、現地で確かめたいことをまとめておけます。決まったら、そのまま内覧のお申し込みに進めます。</p>
+    <button data-go="plan" class="outline"><svg class="icon"><use href="#calendar"/></svg><span id="planLabel">内覧プランを作る</span></button>
+   </div>
+ </section>
+
+ <section class="section contact" id="contact">
+  <div class="sectionHeading"><div><p class="kicker">RESERVATION</p><h2><span class="nw">内覧予約・</span><span class="nw">お問い合わせ</span></h2></div></div>
+  <p class="fine">内容を確認のうえ、担当者からご連絡いたします。<span class="req">必須</span>の項目は必ずご入力ください。</p>
+  <form name="visit-request" id="contactForm" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" class="contactForm">
+   <input type="hidden" name="form-name" value="visit-request">
+   <p class="hp" aria-hidden="true"><label>この欄は入力しないでください<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+   <div class="formGrid">
+    <label class="field"><span>お名前<em class="req">必須</em></span><input type="text" name="name" autocomplete="name" required maxlength="60" placeholder="例）新生 太郎"></label>
+    <label class="field"><span>電話番号<em class="opt">電話かメールのどちらか必須</em></span><input type="tel" name="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="例）090-1234-5678"></label>
+    <label class="field"><span>メールアドレス<em class="opt">電話かメールのどちらか必須</em></span><input type="email" name="email" autocomplete="email" maxlength="120" placeholder="例）name@example.com"></label>
+    <label class="field"><span>ご希望の物件</span><span class="sort"><select name="home" id="formHome"><option value="未定・相談したい">未定・相談したい</option></select></span></label>
+    <fieldset class="field pair"><legend>第1希望日時</legend><div class="dt"><input type="date" name="visit1_date" aria-label="第1希望日" class="dateIn"><span class="sort"><select name="visit1_time" aria-label="第1希望時間" class="timeIn"></select></span></div></fieldset>
+    <fieldset class="field pair"><legend>第2希望日時</legend><div class="dt"><input type="date" name="visit2_date" aria-label="第2希望日" class="dateIn"><span class="sort"><select name="visit2_time" aria-label="第2希望時間" class="timeIn"></select></span></div></fieldset>
+   </div>
+   <fieldset class="field"><legend>現地で確認したい点（任意・複数可）</legend><div class="tabs" id="formPoints"></div><input type="hidden" name="check_points" id="checkPoints"></fieldset>
+   <label class="field"><span>ご質問・ご要望（任意）</span><textarea name="message" rows="5" maxlength="2000" placeholder="例）ローンの相談もしたい、小学校までの距離を知りたい など"></textarea></label>
+   <label class="agree"><input type="checkbox" name="privacy_agree" value="同意する" required><span><a href="privacy.html" target="_blank" rel="noopener">個人情報の取扱い</a>に同意する<em class="req">必須</em></span></label>
+   <p role="alert" class="error" id="formError"></p>
+   <button type="submit" class="primary wideAction"><svg class="icon"><use href="#mail"/></svg>この内容で送信する</button>
+   <p class="fine center">送信後、確認画面が表示されます。日時は確定ではなく、担当者からのご連絡で確定します。</p>
+  </form>
+ </section>
+
+ <section class="section company" id="company">
+  <div class="sectionHeading"><div><p class="kicker">COMPANY</p><h2>会社情報</h2></div></div>
+  <div class="companyGrid">
+   <dl class="specs companyList">
+    <div><dt>商号</dt><dd class="todo">【要記入】</dd></div>
+    <div><dt>代表者</dt><dd class="todo">【要記入】</dd></div>
+    <div><dt>所在地</dt><dd class="todo">【要記入】</dd></div>
+    <div><dt>電話番号</dt><dd class="todo">【要記入】</dd></div>
+    <div><dt>営業時間・定休日</dt><dd class="todo">【要記入】</dd></div>
+    <div><dt>事業内容</dt><dd class="todo">【要記入】</dd></div>
+   </dl>
+   <div>
+    <h3 class="subhead">宅地建物取引業者表示</h3>
+    <dl class="specs companyList">
+     <div><dt>免許証番号</dt><dd class="todo">【要記入】（例の形式：○○知事（○）第○○○○号）</dd></div>
+     <div><dt>免許有効期間</dt><dd class="todo">【要記入】</dd></div>
+     <div><dt>所属団体</dt><dd class="todo">【要記入】</dd></div>
+     <div><dt>保証協会</dt><dd class="todo">【要記入】</dd></div>
+     <div><dt>専任の宅地建物取引士</dt><dd class="todo">【要記入】</dd></div>
+     <div><dt>取引態様</dt><dd class="todo">【要記入】（売主／代理／媒介 を物件ごとに表示）</dd></div>
+    </dl>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>
+ <a href="#top" class="brand"><img src="media/mark.svg" alt="" width="47" height="44"><span>新生ホーム<small>SHINSEI HOME</small></span></a>
+ <div class="footInfo">
+  <p class="footLinks"><a href="#homes">物件一覧</a><a href="#contact">お問い合わせ</a><a href="#company">会社情報</a><a href="privacy.html">個人情報の取扱い</a></p>
+  <p id="footNote">掲載の物件写真はイメージです。お気に入り・内覧プランはこのブラウザ内にのみ保存されます。</p>
+  <p class="copy">© 新生ホーム</p>
+ </div>
+</footer>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<dialog id="viewer" aria-label="物件写真"></dialog>
+<div id="noticeToast" role="status" aria-live="polite"></div>
+</body>
+</html>

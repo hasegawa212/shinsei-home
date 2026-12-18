@@ -1,0 +1,8 @@
+<svg viewBox="0 0 100 94" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="foil" x1=".12" x2=".84" y1="0" y2="1"><stop stop-color="#f7d998"/><stop offset=".23" stop-color="#ffefbb"/><stop offset=".62" stop-color="#c39450"/><stop offset="1" stop-color="#ffe4a2"/></linearGradient>
+  <linearGradient id="door" x1="0" x2=".4" y1="0" y2="1"><stop stop-color="#ffeaab"/><stop offset=".65" stop-color="#ca8c2a"/><stop offset="1" stop-color="#ffcd70"/></linearGradient>
+ </defs>
+ <path fill="url(#foil)" d="M0 43 52 0 100 39V94H71V23L32 43V82L0 94Z"/>
+ <path fill="url(#door)" d="M49 48 68 38V94L49 85Z"/>
+</svg>
