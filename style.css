@@ -98,3 +98,5 @@ dialog,dialog.wider{width:100%;margin:auto 0 0;max-height:94dvh;border:0;border-
 .nw{display:inline-block}
 /* v2 で縮小されたフォントに無い字だけ旧フォントで補う */
 @font-face{font-family:SalonMincho;src:url(media/mincho-extra.woff) format('woff');font-display:swap;unicode-range:U+5099,U+30B5,U+6E96,U+5831}
+
+.brand img.logo{width:200px;height:auto;display:block}@media(max-width:760px){.brand img.logo{width:168px}}@media(max-width:367px){.brand img.logo{width:140px}}
