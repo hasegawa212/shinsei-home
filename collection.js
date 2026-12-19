@@ -153,7 +153,7 @@ function printPlan(){
  if(!plan)return;const h=home(plan.id);if(!h)return;
  const items=plan.notes.length?plan.notes:interests;
  let page=by('paper');if(!page){page=document.createElement('section');page.id='paper';document.body.append(page)}
- page.innerHTML=`<div class="between"><img src="media/mark.svg" alt=""><p>新生住宅　SHINSEI JUTAKU</p></div>
+ page.innerHTML=`<div class="between"><img src="media/mark.svg" alt=""><p>新生ホーム　SHINSEI HOME</p></div>
  <h2>内覧チェックシート</h2><h3>${esc(h.pref)}${esc(h.city)}　${esc(h.name)}</h3>
  <p>希望日時　${formatted(plan.day)}　${esc(plan.time)}（日本時間）</p>
  <p>${esc(h.layout)}　建物 ${esc(h.size)}㎡　土地 ${esc(h.land)}㎡　駐車場 ${esc(h.parking)}台</p>
